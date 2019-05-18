@@ -24,7 +24,8 @@ reference3 = reference1
 reference1 = nil
 reference2 = nil
 reference3 = nil
-// We should see the message that the Person object has been deinitialized however due to the playground this has not occured.
+// We should see the message that the Person object has been deinitialized however 
+// due to the playground this has not occured.
 // Strong Reference cycles between Classes
 class Person2 {
     let name: String
