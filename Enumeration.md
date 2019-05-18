@@ -9,12 +9,14 @@ This page describes enumeration used in swift language and summarize how to use 
     * It’s because of the definition of a raw value: A raw value is something that uniquely identifies a value of a particular type. “Uniquely” means that you don’t lose any information by using the raw value instead of the original value. It’s formalized in Swift with the RawRepresentable protocol whose documentation states:
 * Pros of Enum
   * Enumerated data type makes the code self-documenting.
-  * Enums enables you to work with them in a type safe world. 
+  * Enumeration enables you to work with them in a type safe world.
     * enumerated types can allow compilers to enforce semantic correctness.
   * Swift enums allows you to use associated values for each case, even with different objects.
   * Enums adopt many features, such as computed properties, custom init method, instance methods, generics, extensions etc.
   * Swift/Case문에서 모든 케이스를 처리하도록 강제한다(컴파일 에러)
 * Practices of enumeration
+
+***
 
 ## Details
 ### Definition/Syntax
