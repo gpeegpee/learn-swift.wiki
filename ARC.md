@@ -26,6 +26,7 @@ reference2 = nil
 reference3 = nil
 // We should see the message that the Person object has been deinitialized however 
 // due to the playground this has not occured.
+
 // Strong Reference cycles between Classes
 class Person2 {
     let name: String
@@ -50,12 +51,19 @@ unit4A = Apartment(unit: "4A")
 john!.apartment = unit4A
 unit4A!.tenant = john
 
-//  Unfortunately, linking these two instances creates a strong reference cycle between them. The Person instance now has a strong reference to the Apartment instance, and the Apartment instance has a strong reference to the Person instance. Therefore, when you break the strong references held by the john and number73 variables, the reference counts do not drop to zero, and the instances are not deallocated by ARC:
+//  Unfortunately, linking these two instances creates a strong reference cycle between them. 
+// The Person instance now has a strong reference to the Apartment instance, 
+// and the Apartment instance has a strong reference to the Person instance. 
+// Therefore, when you break the strong references held by the john and number73 variables, 
+// the reference counts do not drop to zero, and the instances are not deallocated by ARC:
 john = nil
 unit4A = nil
 // We have now leaked memory
 // Resolving Strong Reference Cycles between Class Instances
-//  Use a weak reference whenever it is valid for that reference to become nil at some point during its lifetime. Conversely, use an unowned reference when you know that the reference will never be nil once it has been set during initialization.
+// Use a weak reference whenever it is valid for that reference to become nil 
+// at some point during its lifetime. Conversely, use an unowned reference 
+// when you know that the reference will never be nil once it has been set during initialization.
+
 // Weak References
 class Person3 {
     let name: String
@@ -108,7 +116,9 @@ justin = nil
 
 
 // Unowned References and Implicitly Unwrapped Optional Properties
-//  Both properties should always have a value, and neither property should ever be nil once initialization is complete. This enables both properties to be accessed directly (without optional unwrapping) once initialization is complete, while still avoiding a reference cycle.
+//  Both properties should always have a value, and neither property should ever be nil 
+// once initialization is complete. This enables both properties to be accessed directly 
+// (without optional unwrapping) once initialization is complete, while still avoiding a reference cycle.
 class Country {
     let name: String
     var capitalCity: City!
@@ -126,7 +136,14 @@ class City {
         self.country = country
     }
 }
-//  The initializer for City is called from within the initializer for Country. However, the initializer for Country cannot pass self to the City initializer until a new Country instance is fully initialized, as described in Two-Phase Initialization. To cope with this requirement, you declare the capitalCity property of Country as an implicitly unwrapped optional property, indicated by the exclamation mark at the end of its type annotation (City!). This means that the capitalCity property has a default value of nil, like any other optional, but can be accessed without the need to unwrap its value.
+// The initializer for City is called from within the initializer for Country. 
+// However, the initializer for Country cannot pass self to the City initializer 
+// until a new Country instance is fully initialized, as described in Two-Phase Initialization. 
+// To cope with this requirement, you declare the capitalCity property of Country 
+// as an implicitly unwrapped optional property, indicated by the exclamation mark 
+// at the end of its type annotation (City!). 
+// This means that the capitalCity property has a default value of nil, like any other optional, 
+// but can be accessed without the need to unwrap its value.
 var country = Country(name: "Canada", capitalName: "Ottawa")
 print("\(country.name)'s capital city is called \(country.capitalCity.name)")
 
