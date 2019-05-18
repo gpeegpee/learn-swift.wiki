@@ -1,26 +1,27 @@
 ## Enumeration
+### Contents
+* Definitions/Syntax
+  * Raw Value
+  * Associated Value
+* How to use enumeration
 
+### Details
+* Definition/Syntax
 ```swift
-// Enumerations
-//  An enumeration defines a common type for a group of related values and enables you to work with those values in a type-safe way within your code.
-
-// case 별로 써도 되고, 여러개 같이 선언해도 동일
-enum CompassPoint {
-    case north
-    case south
-    case east
-    case west
+//  An enumeration defines a common type for a group of related values and
+// enables you to work with those values in a type-safe way within your code.
+enum SomeEnumeration {
+// enumeration definition goes here
 }
 
-enum Planet {
-    case mercury, venus, earth, mars, jupiter, saturn, uranus, neptune
+//example with type
+enum Gender :String{
+case male
+case female
 }
-
-// enum 타입으로 변수에 Assign가능
-var directionToHead = CompassPoint.west
-
-directionToHead = .east
-
+enum Gender :String {
+case male, female // in a single line like this, separated by commas
+}
 
 // Matching Enumeration Values with a Switch Statement
 directionToHead = .south
@@ -35,38 +36,30 @@ case .west:
     print("Where the skies are blue")
 }
 
-let somePlanet = Planet.earth
-switch somePlanet {
-case .earth:
-    print("Mostly Harmless")
-default:
-    print("Not a safe place for humans")
+
+
+```
+
+* Raw Value
+```swift
+enum Gender {
+case male = 1 //error: enum case cannot have a raw value if the enum does not have a raw type
+case female
 }
 
-// Associated Values
-enum Barcode {
-    case upc(Int, Int, Int, Int)
-    case qrCode(String)
+Enum Genres:Int{
+case One = 1001, Two = 2000, Three, Four, Five
 }
-var productBarcode = Barcode.upc(8, 85909, 51226, 3)
-productBarcode = .qrCode("ABCDEFGHIJKLMNOP")
+print(Genres.Three) // prints "2001"
 
-switch productBarcode {
-case .upc(let numberSystem, let manufacturer, let product, let check):
-    print("UPC: \(numberSystem), \(manufacturer), \(product), \(check)")
-case .qrCode(let productCode):
-    print("QR code: \(productCode).")
+enum WeekDay :String {
+case Monday
+case Tuesday
+func day() ->String { return self.rawValue }
 }
-
-productBarcode = Barcode.upc(8, 85909, 51226, 3)
-switch productBarcode {
-case let .upc(numberSystem, manufacturer, product, check):
-    print("UPC : \(numberSystem), \(manufacturer), \(product), \(check).")
-case let .qrCode(productCode):
-    print("QR code: \(productCode).")
-}
-
-
+print(WeekDay.Monday.day()) // prints Monday
+```
+```swift
 // Raw Values
 enum ASCIIControlCharacter: Character {
     case tab = "\t"
@@ -101,8 +94,57 @@ if let somePlanet = PlanetRaw(rawValue: positionToFind) {
 } else {
     print("There isn't a planet at position \(positionToFind)")
 }
+```
+* Associated Value
+```swift
+enum Student {
+   case Name(String)
+   case Mark(Int,Int,Int)
+}
+var studDetails = Student.Name("Swift")
+var studMarks = Student.Mark(98,97,95)
+switch studMarks {
+   case .Name(let studName):
+      println("Student name is: \(studName).")
+   case .Mark(let Mark1, let Mark2, let Mark3):
+      println("Student Marks are: \(Mark1),\(Mark2),\(Mark3).")
+   default:
+      println("Nothing")
+}
+```
+```swift
+// Associated Values
+enum Barcode {
+    case upc(Int, Int, Int, Int)
+    case qrCode(String)
+}
+var productBarcode = Barcode.upc(8, 85909, 51226, 3)
+productBarcode = .qrCode("ABCDEFGHIJKLMNOP")
 
+switch productBarcode {
+case .upc(let numberSystem, let manufacturer, let product, let check):
+    print("UPC: \(numberSystem), \(manufacturer), \(product), \(check)")
+case .qrCode(let productCode):
+    print("QR code: \(productCode).")
+}
 
+productBarcode = Barcode.upc(8, 85909, 51226, 3)
+switch productBarcode {
+case let .upc(numberSystem, manufacturer, product, check):
+    print("UPC : \(numberSystem), \(manufacturer), \(product), \(check).")
+case let .qrCode(productCode):
+    print("QR code: \(productCode).")
+}
+```
+
+* Useful case of Enumeration
+```swift
+switch gender {
+case .male: print(“Gender is male”)
+case .female: print(“Gender is female”) // default case is not needed
+}
+```
+```swift
 // Recursive Enumerations
 enum ArithmeticExpression {
     case number(Int)
