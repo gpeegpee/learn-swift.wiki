@@ -5,6 +5,13 @@ This page describes enumeration used in swift language and summarize how to use 
 * Definitions/Syntax
   * Raw Value
   * Associated Value
+* Pros of Enum
+  * Enumerated data type makes the code self-documenting.
+  * Enums enables you to work with them in a type safe world. 
+    * enumerated types can allow compilers to enforce semantic correctness.
+  * Swift enums allows you to use associated values for each case, even with different objects.
+  * Enums adopt many features, such as computed properties, custom init method, instance methods, generics, extensions etc.
+  * Swift/Case문에서 모든 케이스를 처리하도록 강제한다(컴파일 에러)
 * Practices of enumeration
 
 ## Details
@@ -37,9 +44,6 @@ case .east:
 case .west:
     print("Where the skies are blue")
 }
-
-
-
 ```
 
 ### Raw Value
@@ -61,6 +65,10 @@ func day() ->String { return self.rawValue }
 }
 print(WeekDay.Monday.day()) // prints Monday
 ```
+* only use String, Character, Integer, Floating Point, String, and Boolean for raw value
+* Enum with raw value declaration also provides initializer on Enum to initialize case from raw value.
+  * this initialiser is failable, so the type of controlChar will be optional, because rawValue provide by you in initializer may not map to any value in Enum declaration.
+
 ```swift
 // Raw Values
 enum ASCIIControlCharacter: Character {
@@ -68,6 +76,8 @@ enum ASCIIControlCharacter: Character {
     case lineFeed = "\n"
     case carriageReturn = "\r"
 }
+
+var controlChar = ASCIIControlCharacter(rawValue: “\t”)
 
 // Implicitly Assigned Raw Values
 enum PlanetRaw: Int {
@@ -140,12 +150,9 @@ case let .qrCode(productCode):
 ```
 
 ### Practices of enumeration
-```swift
-switch gender {
-case .male: print(“Gender is male”)
-case .female: print(“Gender is female”) // default case is not needed
-}
-```
+Recursive enumerations
+* Recursive Enumeration is an enumeration that has another instance of enumeration as associated value for one or more enumeration cases.
+* Enumeration case is recursive is indicated by writing indirect before it, which tells compiler to insert necessary layer of indirection.
 ```swift
 // Recursive Enumerations
 enum ArithmeticExpression {
@@ -159,7 +166,10 @@ indirect enum ArithmeticExpression2 {
     case addition(ArithmeticExpression2, ArithmeticExpression2)
     case multiplication(ArithmeticExpression2, ArithmeticExpression2)
 }
-
+```
+* This Enumeration can store three kinds of arithmetic expression — plain number, addition of two expressions, multiplication of two expressions.
+* The addition and multiplication cases have associated values that are also arithmetic expressions — these associated values make it possible to nest expressions.
+```swift
 let five = ArithmeticExpression.number(5)
 let four = ArithmeticExpression.number(4)
 let sum = ArithmeticExpression.addition(five, four)
@@ -178,18 +188,95 @@ func evaluate(_ expression: ArithmeticExpression) -> Int {
 
 print(evaluate(product))
 ```
+Nested Enum
+```swift
+enum Polygon {
+    enum Triangle: String {
+        case equilateral = "Has three equal sides"
+        case isosceles = "Has two equal sides"
+        case scalene = "Has no equal sides"
+    }
+    
+    case quadrila_teral
+    case pentagon
+    case hexagon
+}
+```
+Optional is enum type.
+```swift
+// Optional is enum type
+enum Optional<Wrapped>
+{
+    case none
+    case some(Wrapped)
+}
+
+
+// Optional long form
+let color3 = Optional<ColorWithIntensity>.none
+let color4 = Optional<ColorWithIntensity>.some(color2)
+
+// Because Optionals are enumerations they can be tested with 'if case'
+if case Optional<ColorWithIntensity>.none = color3
+{
+    print("No ColorWithIntensity")
+}
+
+// tests if color4 is Optional<ColorWithIntensity>.some while ignoring
+// the Wrapped associated value
+if case Optional<ColorWithIntensity>.some(_) = color4
+{
+    print("Some ColorWithIntensity exists")
+}
+
+// tests if color4 is Optional<ColorWithIntensity>.some, and if so assigns
+// the wrapped associated value to the color variable
+if case Optional<ColorWithIntensity>.some(var color) = color4
+{
+    // because the color variable is of type ColorWithIntensity, an enumeration,
+    // we can use the 'if case' construct
+    if case ColorWithIntensity.red(var i) = color
+    {
+        print("Red \(i)")
+    }
+    else
+    {
+        print("Not Red")
+    }
+}
+```
+Datasource of UI tableview
+1. we should be able to access an item by using its row index (indexPath.row) which is an integer.
+2. It should give a total count of items in it.
+3. we need to get a string representation of each item, so that we can display it in a label.
+```swift
+enum MenuList:Int, CustomStringConvertible {
+     case home = 0
+     case settings
+     case aboutUs
+     case needHelp
+     //Add further menu items here, if any
+     case countPlaceholder  //Not a part of menu
+     static var count:Int{return MenuList.countPlaceholder.rawValue}
+     var description:String{
+         switch self {
+          case .home:
+              return "Home"
+          case .settings:
+              return "Settings"
+          case .aboutUs:
+              return "About Us"
+          case .needHelp:
+              return "Need Help?"
+          default:
+              return ""
+     }
+}
+```
+
 ### Reference
-* https://medium.com/programming-in-swift/swift-enums-and-optionals-9ad9887e3c1e
-* https://medium.com/@maximbilan/swift-enumerations-d5ea6cbd8d96
-* https://medium.com/@jaumevn/swift-enums-f17f13b9999f
-* https://medium.com/@nguyenminhphuc/reflection-of-enum-in-swift-ed5a31573f28
-* https://medium.com/goodrequest/the-power-of-enum-in-swift-74b8a5d51d1f
-* https://medium.com/s-for-swift/practical-usecases-of-an-enum-in-swift-part-1-41260f8cdf09
-* https://medium.com/@noawitte/swift-color-theme-with-an-enumeration-47151b8524f
-* https://medium.com/jinshine-%EA%B8%B0%EC%88%A0-%EB%B8%94%EB%A1%9C%EA%B7%B8/swift-%EC%97%B4%EA%B1%B0%ED%98%95-enumeration-73313afda39f
-* https://medium.com/@akankshagupta2123/ios-swift-enumeration-cc195dc9c533
-* https://medium.com/@praveenraman/enum-enumeration-in-swift-4-769837660359
 * https://medium.com/white-falcon-dev/enumeration-in-swifty-way-523b83047e3f
+* https://medium.com/@nguyenminhphuc/reflection-of-enum-in-swift-ed5a31573f28
 * https://medium.com/@PhiJay/why-swift-enums-with-associated-values-cannot-have-a-raw-value-21e41d5ec11
 * https://medium.com/swift-algorithms-data-structures/writing-basic-control-structures-in-swift-968d7d915547
 * https://medium.com/@igroomgrim/swift-trick-how-to-add-a-computed-property-to-enumeration-cc90f8502e40
