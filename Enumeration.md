@@ -280,5 +280,3 @@ enum MenuList:Int, CustomStringConvertible {
 * https://medium.com/white-falcon-dev/enumeration-in-swifty-way-523b83047e3f
 * https://medium.com/@nguyenminhphuc/reflection-of-enum-in-swift-ed5a31573f28
 * https://medium.com/@PhiJay/why-swift-enums-with-associated-values-cannot-have-a-raw-value-21e41d5ec11
-* https://medium.com/swift-algorithms-data-structures/writing-basic-control-structures-in-swift-968d7d915547
-* https://medium.com/@igroomgrim/swift-trick-how-to-add-a-computed-property-to-enumeration-cc90f8502e40
