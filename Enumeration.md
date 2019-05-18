@@ -1,12 +1,14 @@
-## Enumeration
-### Contents
+# Enumeration
+This page describes enumeration used in swift language and summarize how to use enumeration properly in iOS programming.
+
+## Contents
 * Definitions/Syntax
   * Raw Value
   * Associated Value
-* How to use enumeration
+* Practices of enumeration
 
-### Details
-* Definition/Syntax
+## Details
+### Definition/Syntax
 ```swift
 //  An enumeration defines a common type for a group of related values and
 // enables you to work with those values in a type-safe way within your code.
@@ -40,7 +42,7 @@ case .west:
 
 ```
 
-* Raw Value
+### Raw Value
 ```swift
 enum Gender {
 case male = 1 //error: enum case cannot have a raw value if the enum does not have a raw type
@@ -95,7 +97,7 @@ if let somePlanet = PlanetRaw(rawValue: positionToFind) {
     print("There isn't a planet at position \(positionToFind)")
 }
 ```
-* Associated Value
+### Associated Value
 ```swift
 enum Student {
    case Name(String)
@@ -137,7 +139,7 @@ case let .qrCode(productCode):
 }
 ```
 
-* Useful case of Enumeration
+### Practices of enumeration
 ```swift
 switch gender {
 case .male: print(“Gender is male”)
@@ -176,3 +178,18 @@ func evaluate(_ expression: ArithmeticExpression) -> Int {
 
 print(evaluate(product))
 ```
+### Reference
+* https://medium.com/programming-in-swift/swift-enums-and-optionals-9ad9887e3c1e
+* https://medium.com/@maximbilan/swift-enumerations-d5ea6cbd8d96
+* https://medium.com/@jaumevn/swift-enums-f17f13b9999f
+* https://medium.com/@nguyenminhphuc/reflection-of-enum-in-swift-ed5a31573f28
+* https://medium.com/goodrequest/the-power-of-enum-in-swift-74b8a5d51d1f
+* https://medium.com/s-for-swift/practical-usecases-of-an-enum-in-swift-part-1-41260f8cdf09
+* https://medium.com/@noawitte/swift-color-theme-with-an-enumeration-47151b8524f
+* https://medium.com/jinshine-%EA%B8%B0%EC%88%A0-%EB%B8%94%EB%A1%9C%EA%B7%B8/swift-%EC%97%B4%EA%B1%B0%ED%98%95-enumeration-73313afda39f
+* https://medium.com/@akankshagupta2123/ios-swift-enumeration-cc195dc9c533
+* https://medium.com/@praveenraman/enum-enumeration-in-swift-4-769837660359
+* https://medium.com/white-falcon-dev/enumeration-in-swifty-way-523b83047e3f
+* https://medium.com/@PhiJay/why-swift-enums-with-associated-values-cannot-have-a-raw-value-21e41d5ec11
+* https://medium.com/swift-algorithms-data-structures/writing-basic-control-structures-in-swift-968d7d915547
+* https://medium.com/@igroomgrim/swift-trick-how-to-add-a-computed-property-to-enumeration-cc90f8502e40
