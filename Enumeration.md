@@ -3,6 +3,8 @@
 ```swift
 // Enumerations
 //  An enumeration defines a common type for a group of related values and enables you to work with those values in a type-safe way within your code.
+
+// case 별로 써도 되고, 여러개 같이 선언해도 동일
 enum CompassPoint {
     case north
     case south
@@ -14,6 +16,7 @@ enum Planet {
     case mercury, venus, earth, mars, jupiter, saturn, uranus, neptune
 }
 
+// enum 타입으로 변수에 Assign가능
 var directionToHead = CompassPoint.west
 
 directionToHead = .east
