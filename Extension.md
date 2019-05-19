@@ -1,5 +1,11 @@
-## Extension
+# Extension
+## Contents
 
+
+***
+
+
+## Details
 ```swift
 // Extensions
 /*
@@ -137,3 +143,12 @@ func printIntegerKinds(_ numbers: [Int]) {
 }
 printIntegerKinds([3, 19, -27, 0, -6, 0, 7])
 ```
+
+## Reference
+* https://medium.com/@abhimuralidharan/swift-extensions-for-uidevice-4270647ddad0
+* https://medium.com/swift-snippets/swift-snippet-13-extension-oriented-api-69bb5cf80c8c
+* https://medium.com/fantageek/grouping-extension-methods-in-swift-81a2b1409228
+* https://medium.com/ios-os-x-development/swift-protocol-extension-method-dispatch-6a6bf270ba94
+* https://medium.com/@anitaa_1990/extensions-in-swift-5c95859743ab
+* https://medium.com/@nimjea/extensions-in-swift-d87d6ed0c6fd
+* https://medium.com/fantageek/extension-in-swift-47de064ca181
