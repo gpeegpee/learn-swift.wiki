@@ -152,3 +152,5 @@ printIntegerKinds([3, 19, -27, 0, -6, 0, 7])
 * https://medium.com/@anitaa_1990/extensions-in-swift-5c95859743ab
 * https://medium.com/@nimjea/extensions-in-swift-d87d6ed0c6fd
 * https://medium.com/fantageek/extension-in-swift-47de064ca181
+
+* https://github.com/jasdev/Public-Extension
