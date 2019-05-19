@@ -2,7 +2,7 @@
 
 ## Contents
 
-## Detals
+## Details
 ```swift
 // Automatic Reference Counting
 class Person {
