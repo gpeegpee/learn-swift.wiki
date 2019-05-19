@@ -1,5 +1,8 @@
-## ARC
+# ARC(Automatic Reference Counting)
 
+## Contents
+
+## Detals
 ```swift
 // Automatic Reference Counting
 class Person {
@@ -214,3 +217,17 @@ print(paragraph2!.asHTML())
 paragraph2 = nil
 // prints "p is being deinitialized"
 ```
+
+## Reference
+* https://medium.com/the-traveled-ios-developers-guide/arc-swift-d323535baecb
+* https://medium.com/@JoyceMatos/arc-strong-and-weak-references-in-swift-f2a085a17119
+* https://medium.com/@JimmyMAndersson/understanding-arcs-effect-on-your-apps-performance-377e39076a88
+* https://medium.com/swift2go/beginning-swift-programming-part-7-initialization-and-de-initialization-overrides-and-reference-4e745ba40d0c
+* https://medium.com/yay-its-erica/a-brief-introduction-arc-and-weak-unowned-vs-strong-references-dae2ba59ccb2
+* https://medium.com/ios-seminar/swifts-arc-and-memory-leaks-1a227cae55da
+* https://medium.com/disblu/what-is-arc-automatic-reference-counting-5f2330497b3d
+* https://medium.com/@how_noobs_think/swift-arc-behavior-of-strong-reference-from-a-weak-referenced-capture-list-3d1cbc67dc3
+* https://medium.com/@enricopiovesan/arc-swift-tutorial-d42dea53eddb
+* https://medium.com/@Dougly/automatic-reference-counting-arc-swift-3-d13ef5843763
+* https://medium.com/@jang.wangsu/ios-swift-rc-arc-%EC%99%80-mrc-%EB%9E%80-%EA%B7%B8%EB%A6%AC%EA%B3%A0-strong-weak-unowned-%EB%8A%94-%EA%B0%84%EB%8B%A8%ED%95%98%EA%B2%8C-%EC%A0%81%EC%96%B4%EB%B4%A4%EC%8A%B5%EB%8B%88%EB%8B%A4-988a293c04ac
+* https://medium.com/@vialyx/swift-intro-to-ios-development-automatic-reference-counting-521d9998be
