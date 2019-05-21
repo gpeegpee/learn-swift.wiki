@@ -1,6 +1,7 @@
 # Extension
-http://minsone.github.io/mac/ios/swift-extensions-summary
+
 ## Contents
+* http://minsone.github.io/mac/ios/swift-extensions-summary
 * 확장은 타입에 새로운 기능을 추가할 수 있지만 기존 기능을 오버라이드 할 수 없다.
 * 확장은 새로운 계산 속성을 추가할 수 있지만, 저장 속성이나 기존 속성에 속성 감시자를 추가할 수 없다.
 * 계산 속성과 계산 정적 속성 추가
@@ -9,6 +10,9 @@ http://minsone.github.io/mac/ios/swift-extensions-summary
 * 서브스크립트 정의
 * 새로운 중첩 타입 정의와 사용
 * 기존 타입에 프로토콜 적용하기
+* http://minsone.github.io/programming/swift3-if-protocol-extension-and-concreated-impletement-have-same-method
+* http://minsone.github.io/programming/swift3-protocol-extension-static-dynamic-dispatch
+* http://minsone.github.io/programming/swift4-grouping-with-protocol-extension
 
 ***
 
