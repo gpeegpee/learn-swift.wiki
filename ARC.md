@@ -6,6 +6,7 @@
 * Weak Reference
   * weak var xxx, optional
 * Unowned Reference
+  * unowned let xxx
 
 ## Details
 ```swift
@@ -100,7 +101,9 @@ number74!.tenant = james
 
 james = nil
 number74 = nil
+```
 
+```swift
 // Unowned References
 class Customer {
     let name: String
