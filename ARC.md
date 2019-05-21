@@ -4,6 +4,7 @@
 * ARC
 * Strong Reference
 * Weak Reference
+  * weak var xxx, optional
 * Unowned Reference
 
 ## Details
@@ -33,7 +34,8 @@ reference2 = nil
 reference3 = nil
 // We should see the message that the Person object has been deinitialized however 
 // due to the playground this has not occured.
-
+```
+```swift
 // Strong Reference cycles between Classes
 class Person2 {
     let name: String
@@ -70,7 +72,8 @@ unit4A = nil
 // Use a weak reference whenever it is valid for that reference to become nil 
 // at some point during its lifetime. Conversely, use an unowned reference 
 // when you know that the reference will never be nil once it has been set during initialization.
-
+```
+```swift
 // Weak References
 class Person3 {
     let name: String
