@@ -1,6 +1,10 @@
 # ARC(Automatic Reference Counting)
 
 ## Contents
+* ARC
+* Strong Reference
+* Weak Reference
+* Unowned Reference
 
 ## Details
 ```swift
