@@ -1,11 +1,20 @@
 # Extension
+http://minsone.github.io/mac/ios/swift-extensions-summary
 ## Contents
-
+* 확장은 타입에 새로운 기능을 추가할 수 있지만 기존 기능을 오버라이드 할 수 없다.
+* 확장은 새로운 계산 속성을 추가할 수 있지만, 저장 속성이나 기존 속성에 속성 감시자를 추가할 수 없다.
+* 계산 속성과 계산 정적 속성 추가
+* 인스턴스 메소드와 타입 메소드 정의
+* 새로운 이니셜라이저 제공
+* 서브스크립트 정의
+* 새로운 중첩 타입 정의와 사용
+* 기존 타입에 프로토콜 적용하기
 
 ***
 
 
 ## Details
+* Syntax
 ```swift
 // Extensions
 /*
@@ -16,8 +25,9 @@ extension SomeType: SomeProtocol, AnotherProtocol {
     // implementation of protocol requirements goes here
 }
 */
-
-// Computed Properties
+```
+* Computed Properties
+```swift
 extension Double {
     var km: Double { return self * 1_000.0 }
     var m: Double { return self }
@@ -34,7 +44,9 @@ print("Three feet is \(threeFeet) meters")
 let aMarathon = 42.km + 195.m
 print("A marathon is \(aMarathon) meters long")
 //  Extensions can add new computed properties, but they cannot add stored properties, or add property observers to existing properties.
-
+```
+* Initializers
+```swift
 // Initializers
 struct Size {
     var width = 0.0, height = 0.0
@@ -57,8 +69,9 @@ extension Rect {
     }
 }
 let centerRect = Rect(center: Point(x: 4.0, y: 4.0), size: Size(width: 3.0, height:3.0))
-
-
+```
+* method
+```swift
 // Methods
 extension Int {
     func repetitions(task: () -> Void) {
@@ -71,8 +84,8 @@ extension Int {
 3.repetitions {
     print("Hello!")
 }
-
-
+```
+```swift
 // Mutating Instance Methods
 extension Int {
     mutating func square() {
@@ -83,8 +96,9 @@ extension Int {
 var someInt = 3
 someInt.square()
 someInt
-
-
+```
+* subsripts
+```swift
 // Subscripts
 // This example adds an integer subscript to Swift’s built-in Int type. This subscript [n] returns the decimal digit n places in from the right of the number:
 extension Int {
@@ -104,8 +118,9 @@ extension Int {
 
 // If the Int value does not have enough digits for the requested index, the subscript implementation returns 0, as if the number had been padded with zeros to the left:
 746381295[9]
-
-
+```
+* Nested Types
+```swift
 // Nested Types
 extension Int {
     enum Kind {
