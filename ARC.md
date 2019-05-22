@@ -166,8 +166,8 @@ class City {
 // but can be accessed without the need to unwrap its value.
 var country = Country(name: "Canada", capitalName: "Ottawa")
 print("\(country.name)'s capital city is called \(country.capitalCity.name)")
-
-
+```
+```swift
 // Strong Reference Cycles for Closures
 class HTMLElement {
     let name: String
