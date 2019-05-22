@@ -35,6 +35,9 @@ case female
 enum Gender :String {
 case male, female // in a single line like this, separated by commas
 }
+let test = Gender.male
+print(type(of: Gender.self)) // Gender.Type
+print(type(of: test)) // Gender
 
 // Matching Enumeration Values with a Switch Statement
 directionToHead = .south
@@ -57,10 +60,10 @@ case male = 1 //error: enum case cannot have a raw value if the enum does not ha
 case female
 }
 
-Enum Genres:Int{
+enum Genres:Int{
 case One = 1001, Two = 2000, Three, Four, Five
 }
-print(Genres.Three) // prints "2001"
+print(Genres.Three.rawValue) // prints "2001"
 
 enum WeekDay :String {
 case Monday
@@ -82,6 +85,10 @@ enum ASCIIControlCharacter: Character {
 }
 
 var controlChar = ASCIIControlCharacter(rawValue: “\t”)
+print (type(of: controlChar)) // Optional<ASCIIControlCharacter>
+if let test = controlChar {
+    print(test) // tab
+}
 
 // Implicitly Assigned Raw Values
 enum PlanetRaw: Int {
