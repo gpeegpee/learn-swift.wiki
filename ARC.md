@@ -11,9 +11,9 @@
   * 단점: 메모리 감시를 위한 추가 자원 필요, 인스턴스가 정확히 언제 해제될지 예측하기 어려움
 * Strong Reference
 * Weak Reference
-  * weak var xxx, optional
+  * weak var xxx: should be optional
 * Unowned Reference
-  * unowned let xxx
+  * unowned var/let xxx : should not be optional
 * Strong reference in closure
   * https://outofbedlam.github.io/swift/2016/01/31/Swift-ARC-Closure-weakself/
 
