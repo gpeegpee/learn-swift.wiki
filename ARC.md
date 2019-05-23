@@ -198,9 +198,12 @@ print(heading.asHTML())
 
 var paragraph: HTMLElement? = HTMLElement(name: "p", text: "hello, world")
 print(paragraph!.asHTML())
-//  Unfortunately, the HTMLElement class, as written above, creates a strong reference cycle between an HTMLElement instance and the closure used for its default asHTML value. 
+//  Unfortunately, the HTMLElement class, as written above, 
+// creates a strong reference cycle between an HTMLElement instance 
+// and the closure used for its default asHTML value. 
 paragraph = nil
-//  Note that the message in the HTMLElement deinitializer is not printed, which shows that the HTMLElement instance is not deallocated.
+//  Note that the message in the HTMLElement deinitializer is not printed, 
+// which shows that the HTMLElement instance is not deallocated.
 // Resolving Strong Reference Cycles for Closures
 /*
 @lazy var someClosure: (Int, String) -> String = {
