@@ -169,6 +169,7 @@ class City {
 var country = Country(name: "Canada", capitalName: "Ottawa")
 print("\(country.name)'s capital city is called \(country.capitalCity.name)")
 ```
+* http://jhyejun.com/blog/strong-reference-cycles-in-closure
 ```swift
 // Strong Reference Cycles for Closures
 class HTMLElement {
