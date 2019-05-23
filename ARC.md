@@ -14,6 +14,8 @@
   * weak var xxx, optional
 * Unowned Reference
   * unowned let xxx
+* Strong reference in closure
+  * https://outofbedlam.github.io/swift/2016/01/31/Swift-ARC-Closure-weakself/
 
 ## Details
 ```swift
