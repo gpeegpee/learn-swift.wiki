@@ -2,6 +2,15 @@
 ## Contents
 ## Details
 
+### Design Pattern Implementation
+* https://github.com/ochococo/Design-Patterns-In-Swift
+* https://github.com/voloshynslavik/GOF-Patterns-In-Swift
+* https://github.com/PacktPublishing/Hands-On-Design-Patterns-with-Swift
+* https://github.com/icoderman/gof-design-patterns
+* https://github.com/kamranahmedse/design-patterns-for-humans
+* https://rubygarage.org/blog/swift-design-patterns
+* https://github.com/skyming/Trip-to-iOS-Design-Patterns
+
 ### Architecture
 * https://medium.com/carpe-aqua/advanced-ios-application-architecture-507cd7c6c859
 * https://medium.com/@borlov/conception-of-a-feature-driven-ios-architecture-e0a9ec178f0c
