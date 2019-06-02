@@ -2,6 +2,8 @@
 ## Contents
 ## Details
 
+* https://cyc2018.github.io/CS-Notes/#/notes/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F
+
 ### Design Pattern Implementation
 * https://github.com/ochococo/Design-Patterns-In-Swift
 * https://github.com/voloshynslavik/GOF-Patterns-In-Swift
