@@ -6,3 +6,4 @@
 * http://ilya.puchka.me/dependency-injection-in-swift/
 * https://blog.nathanaelcherrier.com/en/decouple-your-code/
 * https://www.swiftbysundell.com/posts/different-flavors-of-dependency-injection-in-swift
+* https://christiantietze.de/posts/2016/07/decoupling-facade-oop/
