@@ -3,3 +3,4 @@
 * https://patrickbalestra.com/blog/2018/08/27/improving-your-build-time-in-xcode-10.html
 * https://www.zomato.com/blog/ios-compile-time
 * https://www.hackingwithswift.com/quick-start/swiftui/how-to-use-instruments-to-profile-your-swiftui-code-and-identify-slow-layouts
+* https://hackernoon.com/speed-up-swift-compile-time-6f62d86f85e6
