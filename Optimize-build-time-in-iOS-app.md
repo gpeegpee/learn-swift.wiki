@@ -28,6 +28,10 @@ defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool YES
 
   * open your scheme editor, select “Build” in the sidebar and make sure “Parallelize Build” is checked at the top.
 
+* Xcode Schemes에서 Run시 Test는 제외되도록 설정
+
+* Limiting your Objective-C/Swift interface: https://patrickbalestra.com/blog/2018/08/27/improving-your-build-time-in-xcode-10.html
+
 ### Reference
 * 분석: https://github.com/RobertGummesson/BuildTimeAnalyzer-for-Xcode
 * https://medium.com/@joshgare/8-tips-to-speed-up-your-swift-build-and-compile-times-in-xcode-73081e1d84ba
