@@ -1,26 +1,32 @@
 ### Tips to optimize build time
-* Xcode 상단에 빌드시간 나오게 하기
+* (분석)Xcode 상단에 빌드시간 나오게 하기
 ```bash
 defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool YES
 ```
 
-* 빌드 오래 걸리는 소스 경고 나오게 하기: `Other Swift Flags`에 아래 추가
+* (분석)빌드 오래 걸리는 소스 정보 나오게 하기: `Other Swift Flags`에 아래 추가
 ```
 -Xfrontend -warn-long-function-bodies=100
 -Xfrontend -warn-long-expression-type-checking=100
+-Xfrontend -debug-time-function-bodies
 ```
+
+* (분석) Build with timing summary 정보 나오게 하기
+
+  * `Product-> Perform Action -> Build with timing summary`
+
+* Project 빌스 설정을 `new build system`으로 선택
 
 * Debug 빌드시 `Build Active Architecture Only`를 `YES`로 설정
 
-* Setting Compilation Mode to 'Incremental and Optimisation Mode to  On
+* Compilation Mode를 `Incremental`로 Optimisation Level을 `No optimization`으로 설정
 
-* dSYM file 안만들기
-Avoiding building dsyms (debug symbols) – which is a trade-off between having symbols available while debugging and compile time. You can configure this under project settings in Xcode
+* dSYM Debug버전에서는 생성하지 않도록 하기
+  * `Debug Information Format`에서 DWARF로 설정해서 dSYM파일 생성되지 않도록 설정
 
-* Build with timing summary is an option you can choose Product-> Perform Action -> Build with timing summary, which will let you see the time taken to compile source files and process execution when Xcode builds your project
+* 병렬 빌드 수행하도록 설정
 
-* Parallel build
-open your scheme editor, select “Build” in the sidebar and make sure “Parallelize Build” is checked at the top.
+  * open your scheme editor, select “Build” in the sidebar and make sure “Parallelize Build” is checked at the top.
 
 ### Reference
 * 분석: https://github.com/RobertGummesson/BuildTimeAnalyzer-for-Xcode
