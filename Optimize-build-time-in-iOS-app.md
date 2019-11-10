@@ -12,6 +12,8 @@ defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool YES
 
 * Debug 빌드시 `Build Active Architecture Only`를 `YES`로 설정
 
+* Setting Compilation Mode to 'Incremental and Optimisation Mode to  On
+
 ### Reference
 * 분석: https://github.com/RobertGummesson/BuildTimeAnalyzer-for-Xcode
 * https://medium.com/@joshgare/8-tips-to-speed-up-your-swift-build-and-compile-times-in-xcode-73081e1d84ba
