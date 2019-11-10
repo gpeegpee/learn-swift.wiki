@@ -19,6 +19,8 @@ Avoiding building dsyms (debug symbols) – which is a trade-off between having 
 
 * Build with timing summary is an option you can choose Product-> Perform Action -> Build with timing summary, which will let you see the time taken to compile source files and process execution when Xcode builds your project
 
+* Parallel build
+open your scheme editor, select “Build” in the sidebar and make sure “Parallelize Build” is checked at the top.
 
 ### Reference
 * 분석: https://github.com/RobertGummesson/BuildTimeAnalyzer-for-Xcode
