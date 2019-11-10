@@ -28,8 +28,7 @@ defaults write com.apple.dt.Xcode ShowBuildOperationDuration -bool YES
 
   * open your scheme editor, select “Build” in the sidebar and make sure “Parallelize Build” is checked at the top.
 
-### Reference* 최적화 옵션 설정
-  * `Other Swift Flags`의 Debug 설정에 `-Onone` 추가
+### Reference
 * 분석: https://github.com/RobertGummesson/BuildTimeAnalyzer-for-Xcode
 * https://medium.com/@joshgare/8-tips-to-speed-up-your-swift-build-and-compile-times-in-xcode-73081e1d84ba
 * https://github.com/fastred/Optimizing-Swift-Build-Times
